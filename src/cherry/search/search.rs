@@ -462,8 +462,7 @@ pub fn search<Node: NodeType>(
 
                 let lmr_depth = (depth - lmr).max(0);
                 let fp_margin = W::fp_margin(improving, lmr_depth);
-                if !Node::PV
-                    && lmr_depth <= W::fp_depth()
+                if lmr_depth <= W::fp_depth()
                     && !in_check
                     && static_eval + fp_margin <= alpha
                 {
